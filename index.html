@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosquée du 40</title>
+<meta name="description" content="Mosquée du 40 : rappels de prière du Ramadan et dons en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#accueil" class="logo">Mosquée du 40</a>
+  <nav>
+    <a href="#apropos">À propos</a>
+    <a href="#ramadan">Ramadan</a>
+    <a href="#dons">Dons</a>
+    <a href="#contact">Contact</a>
+    <button id="adminBtn" type="button">Administration</button>
+  </nav>
+</header>
+
+<main>
+<section id="accueil" class="hero">
+  <div>
+    <p class="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+    <h1>Mosquée du 40</h1>
+    <p id="annonce"></p>
+    <a class="btn" href="#dons">Faire un don</a>
+  </div>
+</section>
+
+<section id="apropos" class="wrap two">
+  <img src="images/imam.jpg" alt="Un imam en prière devant le Coran">
+  <div>
+    <h2>Une maison ouverte à tous</h2>
+    <p>La Mosquée du 40 accueille les fidèles pour les cinq prières, les cours de Coran et les rencontres de la communauté. Pendant le Ramadan, elle reste ouverte du matin jusqu'à l'iftar.</p>
+    <p>Remplacez ce texte par l'histoire et les activités de votre mosquée.</p>
+  </div>
+</section>
+
+<section id="ramadan" class="band">
+  <div class="wrap">
+    <h2>Ramadan : rappels de prière</h2>
+    <p id="next" class="next"></p>
+    <ul id="remList" class="rem"></ul>
+    <button id="notif" class="btn alt" type="button">Activer les notifications</button>
+    <p class="note">Les rappels s'affichent tant que cette page reste ouverte.</p>
+  </div>
+</section>
+
+<section id="dons" class="wrap">
+  <h2>Faire un don</h2>
+  <p>Mode démonstration : aucun argent n'est réellement débité.</p>
+  <form id="donForm" class="form">
+    <div class="pay" role="group" aria-label="Moyen de paiement">
+      <button type="button" class="on wave" data-m="Wave">Wave</button>
+      <button type="button" class="orange" data-m="Orange Money">Orange Money</button>
+    </div>
+    <label>Nom <input name="nom" autocomplete="name" placeholder="Anonyme"></label>
+    <label>Numéro de téléphone <input name="tel" type="tel" inputmode="tel" placeholder="07 00 00 00 00"></label>
+    <label>Montant (FCFA) <input name="montant" type="number" min="100" step="100" required placeholder="5000"></label>
+    <button class="btn" type="submit">Donner</button>
+    <p id="donMsg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer id="contact" class="foot">
+  <h2>Contact</h2>
+  <p>Mosquée du 40 · Abidjan, Côte d'Ivoire</p>
+  <p>Téléphone : +225 00 00 00 00 00</p>
+  <p class="note">© <span id="yr"></span> Mosquée du 40</p>
+</footer>
+
+<div id="toast" role="alert"></div>
+
+<dialog id="adminDlg">
+  <button class="x" id="closeDlg" type="button" aria-label="Fermer">×</button>
+  <div id="login">
+    <h2>Espace administrateur</h2>
+    <form id="loginForm" class="form">
+      <label>Mot de passe <input id="pw" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Se connecter</button>
+      <p id="loginMsg" role="status"></p>
+    </form>
+  </div>
+  <div id="panel" hidden>
+    <h2>Administration</h2>
+    <label>Message d'accueil <textarea id="annIn" rows="3"></textarea></label>
+    <h3>Heures des rappels</h3>
+    <div id="remIn"></div>
+    <button class="btn" id="save" type="button">Enregistrer</button>
+    <p id="saveMsg" role="status"></p>
+    <h3>Dons reçus : <span id="total"></span></h3>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Nom</th><th>Moyen</th><th>Montant</th></tr></thead><tbody id="donBody"></tbody></table></div>
+    <button class="btn alt" id="clearDons" type="button">Vider la liste des dons</button>
+    <button class="btn alt" id="logout" type="button">Se déconnecter</button>
+  </div>
+</dialog>
+<script src="js/app.js"></script>
+</body>
+</html>
