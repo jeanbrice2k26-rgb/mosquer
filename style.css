@@ -25,3 +25,20 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);line-height:1.16;font-
 @media(max-width:800px){.site-header{padding:.8rem 5vw}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:1rem 5vw 1.3rem;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.main-nav.open{display:flex}.intro-grid,.support-section,.contact-section{grid-template-columns:1fr;gap:2rem}.section-heading{display:block}.section-heading>p{margin-top:1rem}.prayer-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.hero{min-height:720px}.hero h1{font-size:3.1rem}.section{padding:4rem 6vw}.activity-grid{grid-template-columns:1fr}.prayer-grid{grid-template-columns:repeat(2,1fr)}.prayer-controls{align-items:flex-start;flex-direction:column}.contact-details p{grid-template-columns:100px 1fr}.support-form{padding:1.3rem}.brand strong{font-size:1rem}.brand small{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Pages internes */
+.page-hero{padding:clamp(4rem,8vw,7rem) max(5vw,calc((100vw - var(--max))/2));background:linear-gradient(120deg,#173b32,#245447);color:#fff}
+.page-hero h1{font-size:clamp(2.8rem,6vw,5rem);color:#fff;margin:.6rem 0 1rem}
+.page-hero p{max-width:680px;color:#e3e9e3;font-size:1.08rem;margin:0}
+.split-content{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.content-photo{width:100%;height:390px;object-fit:cover;border-radius:4px;box-shadow:0 18px 45px rgba(20,45,35,.12)}
+.soft-section{background:var(--cream)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.info-grid article,.support-panel{padding:2rem;background:#fff;border:1px solid var(--line)}
+.info-grid p,.support-panel p{color:var(--muted)}
+.support-panel{background:var(--cream);padding:2.5rem}
+.page-card{display:block;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.page-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(20,45,35,.1)}
+.card-link{display:inline-block;margin-top:1rem;color:#997236;font-weight:700;font-size:.88rem}
+.main-nav a[aria-current="page"]{color:#a47b37}
+@media(max-width:800px){.split-content{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.content-photo{height:280px}}
