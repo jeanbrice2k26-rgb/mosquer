@@ -1,105 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mosquée du 40</title>
-<meta name="description" content="Mosquée du 40 : rappels de prière du Ramadan et dons en ligne.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Bienvenue sur le site de la Mosquée du 40 : informations, horaires indicatifs, actualités et soutien à la communauté.">
+  <title>Mosquée du 40 | Accueil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <a href="#accueil" class="logo">Mosquée du 40</a>
-  <nav>
-    <a href="#apropos">À propos</a>
-    <a href="#ramadan">Ramadan</a>
-    <a href="#dons">Dons</a>
-    <a href="#contact">Contact</a>
-    <button id="adminBtn" type="button">Administration</button>
-  </nav>
-</header>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Mosquée du 40, accueil">
+      <span class="brand-mark" aria-hidden="true">م</span>
+      <span><strong>Mosquée du 40</strong><small>Foi · Partage · Solidarité</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+      <a href="#apropos">La mosquée</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#activites">Activités</a>
+      <a href="#soutenir">Soutenir</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<main>
-<section id="accueil" class="hero">
-  <div>
-    <p class="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
-    <h1>Mosquée du 40</h1>
-    <p id="annonce"></p>
-    <a class="btn" href="#dons">Faire un don</a>
-  </div>
-</section>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="eyebrow">Bienvenue à la Mosquée du 40</p>
+        <h1>Un lieu de prière,<br><em>de paix et de fraternité.</em></h1>
+        <p class="hero-copy" id="announcement">Que la paix et la miséricorde d’Allah soient sur vous. Retrouvez ici les informations utiles de la mosquée et de la communauté.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#horaires">Voir les horaires</a>
+          <a class="button button-light" href="#apropos">Découvrir la mosquée</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#apropos" aria-label="Faire défiler vers la présentation">↓</a>
+    </section>
 
-<section id="apropos" class="wrap two">
-  <img src="images/imam.jpg" alt="Un imam en prière devant le Coran">
-  <div>
-    <h2>Une maison ouverte à tous</h2>
-    <p>La Mosquée du 40 accueille les fidèles pour les cinq prières, les cours de Coran et les rencontres de la communauté. Pendant le Ramadan, elle reste ouverte du matin jusqu'à l'iftar.</p>
-    <p>Remplacez ce texte par l'histoire et les activités de votre mosquée.</p>
-  </div>
-</section>
+    <section class="intro section" id="apropos">
+      <div class="section-kicker">Notre communauté</div>
+      <div class="intro-grid">
+        <div>
+          <h2>Un espace de spiritualité et de rassemblement</h2>
+          <p class="lead">La Mosquée du 40 est présentée ici comme un lieu de prière, de transmission et de solidarité.</p>
+        </div>
+        <div class="intro-copy">
+          <p>Cette page a vocation à informer les fidèles sur la vie de la mosquée, les temps de prière, les activités et les moyens de soutenir ses actions.</p>
+          <p class="muted">Les informations institutionnelles (histoire, responsables, adresse précise et activités confirmées) restent à compléter et à valider par les responsables de la mosquée avant publication.</p>
+        </div>
+      </div>
+    </section>
 
-<section id="ramadan" class="band">
-  <div class="wrap">
-    <h2>Ramadan : rappels de prière</h2>
-    <p id="next" class="next"></p>
-    <ul id="remList" class="rem"></ul>
-    <button id="notif" class="btn alt" type="button">Activer les notifications</button>
-    <p class="note">Les rappels s'affichent tant que cette page reste ouverte.</p>
-  </div>
-</section>
+    <section class="prayer-section section" id="horaires">
+      <div class="section-heading">
+        <div><div class="section-kicker">Organisation quotidienne</div><h2>Horaires des prières</h2></div>
+        <p>Horaires indicatifs modifiables par les responsables. Vérifiez les heures locales officielles avant de vous déplacer.</p>
+      </div>
+      <div class="prayer-meta"><span id="todayLabel"></span><span class="live-dot">Mise à jour locale</span></div>
+      <div class="prayer-grid" id="prayerList" aria-live="polite"></div>
+      <div class="next-prayer" id="nextPrayer" aria-live="polite">Les prochains rappels seront affichés ici.</div>
+      <div class="prayer-controls"><button class="button button-outline" id="notifyButton" type="button">Activer les rappels sur cet appareil</button><p class="small-note">Les rappels fonctionnent uniquement lorsque cette page est ouverte sur votre appareil.</p></div>
+    </section>
 
-<section id="dons" class="wrap">
-  <h2>Faire un don</h2>
-  <p>Mode démonstration : aucun argent n'est réellement débité.</p>
-  <form id="donForm" class="form">
-    <div class="pay" role="group" aria-label="Moyen de paiement">
-      <button type="button" class="on wave" data-m="Wave">Wave</button>
-      <button type="button" class="orange" data-m="Orange Money">Orange Money</button>
-    </div>
-    <label>Nom <input name="nom" autocomplete="name" placeholder="Anonyme"></label>
-    <label>Numéro de téléphone <input name="tel" type="tel" inputmode="tel" placeholder="07 00 00 00 00"></label>
-    <label>Montant (FCFA) <input name="montant" type="number" min="100" step="100" required placeholder="5000"></label>
-    <button class="btn" type="submit">Donner</button>
-    <p id="donMsg" role="status"></p>
-  </form>
-</section>
-</main>
+    <section class="activities section" id="activites">
+      <div class="section-kicker">Vie de la mosquée</div>
+      <h2>Se retrouver et apprendre</h2>
+      <p class="section-intro">Les informations ci-dessous constituent des rubriques de présentation. Les programmes et horaires précis devront être confirmés avant leur publication.</p>
+      <div class="activity-grid">
+        <article class="activity-card"><span class="activity-icon" aria-hidden="true">☾</span><h3>Temps de prière</h3><p>Consultez les horaires indicatifs et les annonces liées à l'organisation des prières.</p></article>
+        <article class="activity-card"><span class="activity-icon" aria-hidden="true">۞</span><h3>Apprentissage</h3><p>Un espace pourra présenter les cours, rencontres et activités éducatives proposés par la mosquée.</p></article>
+        <article class="activity-card"><span class="activity-icon" aria-hidden="true">♡</span><h3>Solidarité</h3><p>Retrouvez les initiatives d'entraide et les actions communautaires, après validation de leurs informations.</p></article>
+      </div>
+    </section>
 
-<footer id="contact" class="foot">
-  <h2>Contact</h2>
-  <p>Mosquée du 40 · Abidjan, Côte d'Ivoire</p>
-  <p>Téléphone : +225 00 00 00 00 00</p>
-  <p class="note">© <span id="yr"></span> Mosquée du 40</p>
-</footer>
+    <section class="support-section section" id="soutenir">
+      <div class="support-copy"><div class="section-kicker">Participer à la vie du lieu</div><h2>Soutenir les actions de la mosquée</h2><p>Cette rubrique présente les moyens de soutien. Aucun paiement n'est effectué depuis cette version du site.</p><p class="small-note">Pour recevoir des dons en ligne, il faudra intégrer un prestataire de paiement officiel, un serveur sécurisé et une procédure de confirmation des transactions.</p></div>
+      <form class="support-form" id="supportForm">
+        <h3>Simuler une intention de don</h3>
+        <label for="donAmount">Montant souhaité (FCFA)</label>
+        <input id="donAmount" name="amount" type="number" min="100" step="100" inputmode="numeric" placeholder="Ex. : 5 000" required>
+        <label for="donMethod">Moyen envisagé</label>
+        <select id="donMethod" name="method"><option>Wave</option><option>Orange Money</option><option>Autre moyen</option></select>
+        <button class="button button-gold" type="submit">Enregistrer la simulation</button>
+        <p id="supportMessage" class="form-message" role="status">Simulation uniquement : aucun argent ne sera débité.</p>
+      </form>
+    </section>
 
-<div id="toast" role="alert"></div>
+    <section class="contact-section section" id="contact">
+      <div><div class="section-kicker">Restons en contact</div><h2>Informations pratiques</h2><p>Les coordonnées ci-dessous doivent être confirmées par les responsables avant la mise en ligne définitive.</p></div>
+      <div class="contact-details"><p><strong>Nom</strong><span>Mosquée du 40</span></p><p><strong>Localisation</strong><span>Adresse à confirmer</span></p><p><strong>Téléphone</strong><span>Numéro officiel à renseigner</span></p><p><strong>E-mail</strong><span>Adresse e-mail à renseigner</span></p></div>
+    </section>
+  </main>
 
-<dialog id="adminDlg">
-  <button class="x" id="closeDlg" type="button" aria-label="Fermer">×</button>
-  <div id="login">
-    <h2>Espace administrateur</h2>
-    <form id="loginForm" class="form">
-      <label>Mot de passe <input id="pw" type="password" autocomplete="current-password" required></label>
-      <button class="btn" type="submit">Se connecter</button>
-      <p id="loginMsg" role="status"></p>
-    </form>
-  </div>
-  <div id="panel" hidden>
-    <h2>Administration</h2>
-    <label>Message d'accueil <textarea id="annIn" rows="3"></textarea></label>
-    <h3>Heures des rappels</h3>
-    <div id="remIn"></div>
-    <button class="btn" id="save" type="button">Enregistrer</button>
-    <p id="saveMsg" role="status"></p>
-    <h3>Dons reçus : <span id="total"></span></h3>
-    <div class="scroll"><table><thead><tr><th>Date</th><th>Nom</th><th>Moyen</th><th>Montant</th></tr></thead><tbody id="donBody"></tbody></table></div>
-    <button class="btn alt" id="clearDons" type="button">Vider la liste des dons</button>
-    <button class="btn alt" id="logout" type="button">Se déconnecter</button>
-  </div>
-</dialog>
-<script src="js/app.js"></script>
+  <footer class="site-footer"><a class="footer-brand" href="#accueil">Mosquée du 40</a><p>Un lieu de prière, de paix et de fraternité.</p><p class="copyright">© <span id="year"></span> Mosquée du 40 · Tous droits réservés</p></footer>
+
+  <dialog class="admin-dialog" id="adminDialog" aria-labelledby="adminTitle">
+    <form method="dialog"><button class="dialog-close" aria-label="Fermer">×</button></form>
+    <div class="section-kicker">Outil de prévisualisation</div><h2 id="adminTitle">Réglages locaux</h2>
+    <p class="warning-note">Cette interface est une démonstration locale, sans authentification ni base de données. Elle ne doit pas servir à gérer des informations privées ou de vrais dons.</p>
+    <label for="announcementInput">Message d'accueil</label><textarea id="announcementInput" rows="3"></textarea>
+    <h3>Horaires indicatifs</h3><div id="prayerEditor" class="prayer-editor"></div>
+    <div class="dialog-actions"><button class="button button-gold" id="saveSettings" type="button">Enregistrer sur cet appareil</button><button class="button button-outline" id="resetSettings" type="button">Réinitialiser</button></div>
+    <p id="adminMessage" class="form-message" role="status"></p>
+  </dialog>
+  <button class="admin-shortcut" id="openAdmin" type="button" aria-haspopup="dialog">Réglages démo</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
